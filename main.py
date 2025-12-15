@@ -2,11 +2,13 @@ import data_input
 import calculate_tl
 import storage
 
+
 def menu():
     print("\n--- Expense Tracker ---")
     print("1. Exit")
     print("2. Add expenses")
     print("3. Load expenses")
+
 
 while True:
     menu()
@@ -18,7 +20,11 @@ while True:
 
     elif choice == "2":
         expenses = data_input.input_data()
-        result = calculate_tl.calculate_total(expenses)
+
+        total_result = calculate_tl.calculate_total(expenses)
+        print("Total expenses:")
+        print(total_result)
+
         storage.save_expences(expenses)
         print("Expenses saved successfully ✅")
 
@@ -29,4 +35,3 @@ while True:
 
     else:
         print("Invalid choice, try again ❌")
-2
